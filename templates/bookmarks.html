@@ -1,0 +1,37 @@
+{% extends "dashboard_base.html" %}
+{% set active_page = "bookmarks" %}
+{% block title %}QuizForge — Bookmarks{% endblock %}
+{% block content %}
+<div class="create-card">
+  <div class="create-header">
+    <div class="create-icon">🔖</div>
+    <div>
+      <h2>Bookmarked Quizzes</h2>
+      <p>Quizzes you've saved for later review.</p>
+    </div>
+  </div>
+
+  {% if not records %}
+  <p class="empty-state">No bookmarks yet. Star a quiz from <a href="{{ url_for('my_quizzes') }}">My Quizzes</a> to save it here.</p>
+  {% else %}
+  <div class="quiz-list">
+    {% for r in records %}
+    <div class="quiz-list-item">
+      <div class="quiz-list-info">
+        <p class="quiz-list-topic">{{ r.topic }}</p>
+        <p class="quiz-list-meta">{{ r.date }} · {{ r.difficulty }} · {{ r.score }}/{{ r.total }} ({{ r.percentage }}%)</p>
+      </div>
+      <div class="quiz-list-actions">
+        <form action="{{ url_for('toggle_bookmark', record_id=r.id) }}" method="POST">
+          <button type="submit" class="icon-btn-small" title="Remove bookmark">🔖</button>
+        </form>
+        {% if r.quiz %}
+        <a href="{{ url_for('retake', record_id=r.id) }}" class="btn-small">Retake</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

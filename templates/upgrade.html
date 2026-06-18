@@ -1,0 +1,26 @@
+{% extends "dashboard_base.html" %}
+{% set active_page = "upgrade" %}
+{% block title %}QuizForge — Pro{% endblock %}
+{% block content %}
+<div class="create-card upgrade-card">
+  <div class="create-header">
+    <div class="create-icon">⭐</div>
+    <div>
+      <h2>QuizForge Pro</h2>
+      <p>Coming soon.</p>
+    </div>
+  </div>
+
+  <p class="upgrade-intro">This is a hackathon build, so there's no payment system yet — but here's what a future Pro tier could include:</p>
+
+  <ul class="upgrade-list">
+    <li>📚 Unlimited saved quizzes and history</li>
+    <li>🎯 Deeper Smart Review with spaced repetition</li>
+    <li>🗣️ Multi-language voice mode</li>
+    <li>👥 Shared classrooms for teachers</li>
+    <li>📊 Exportable analytics reports</li>
+  </ul>
+
+  <a href="{{ url_for('index') }}" class="generate-btn upgrade-cta">Keep Using QuizForge Free</a>
+</div>
+{% endblock %}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizForge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='welcome.css') }}">
+</head>
+<body>
+    <div class="starfield"></div>
+
+    <div class="bg-glow glow1"></div>
+    <div class="bg-glow glow2"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">
+             <img src="{{ url_for('static', filename='assets/logo.png') }}" class="logo-img">
+             <h2>Quiz<span>Forge</span></h2>
+        </div>
+
+        <ul>
+            <li><a href="{{ url_for('welcome') }}#features">Features</a></li>
+            <li><a href="{{ url_for('welcome') }}#hero">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+
+        <div class="left" id="about-highlight-group" style="transition: all 0.3s ease; padding: 15px; margin: -15px; border-radius: 20px;">
+
+            <div class="badge">
+                ✨ AI-Powered Quiz Bot
+            </div>
+
+            <h1>
+                Turn Anything<br>
+                into a <span>Smart Quiz.</span>
+            </h1>
+
+            <p>
+                Paste your notes, a topic, or any text —
+                and QuizForge uses AI to craft personalized
+                quizzes in seconds. Learn faster.
+                Practice smarter.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('index') }}" class="primary-btn">
+                    Generate Quiz ✨
+                </a>
+                <a href="{{ url_for('how_it_works') }}" class="secondary-btn">
+                    See How It Works ▶
+                </a>
+            </div>
+
+            <div class="rating">
+                <div class="avatars">
+                    <img src="https://i.pravatar.cc/40?img=1">
+                    <img src="https://i.pravatar.cc/40?img=2">
+                    <img src="https://i.pravatar.cc/40?img=3">
+                    <img src="https://i.pravatar.cc/40?img=4">
+                </div>
+
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <span>Loved by students and teachers</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="right">
+
+            <div class="orbit orbit1"></div>
+<div class="orbit orbit2"></div>
+
+<div class="platform"></div>
+
+<div class="floating-particle p1"></div>
+<div class="floating-particle p2"></div>
+<div class="floating-particle p3"></div>
+
+<div class="hero-logo">
+                 <img
+                      src="{{ url_for('static', filename='assets/qf-logo.png') }}"
+                      alt="QuizForge Logo"
+                      class="hero-logo-img"
+                >
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="features" id="features">
+
+        <div class="card">
+            <div class="icon">✏️</div>
+            <h3>Paste Anything</h3>
+            <p>Add notes, textbooks, or topics in seconds.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>AI Generates</h3>
+            <p>Our AI creates accurate MCQs tailored to your input.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📄</div>
+            <h3>Take the Quiz</h3>
+            <p>Answer, submit, and get instant results.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📈</div>
+            <h3>Learn & Improve</h3>
+            <p>Review mistakes and get smart suggestions.</p>
+        </div>
+
+    </section>
+
+    <script>
+      let highlightAboutPending = false;
+      let highlightFeaturesPending = false;
+
+      function highlightAbout() {
+        const target = document.getElementById('about-highlight-group');
+        if (target) {
+          target.classList.remove('pulse-highlight-group');
+          void target.offsetWidth; // Trigger reflow to restart animation
+          target.classList.add('pulse-highlight-group');
+          setTimeout(() => {
+            target.classList.remove('pulse-highlight-group');
+          }, 2500);
+        }
+      }
+
+      function highlightFeatures() {
+        const cards = document.querySelectorAll('#features .card');
+        cards.forEach(card => {
+          card.classList.remove('pulse-highlight-card');
+          void card.offsetWidth; // Trigger reflow
+          card.classList.add('pulse-highlight-card');
+        });
+        setTimeout(() => {
+          cards.forEach(card => {
+            card.classList.remove('pulse-highlight-card');
+          });
+        }, 2500);
+      }
+
+      const observerOptions = {
+        root: null,
+        threshold: 0.35 // Trigger when 35% of the section is visible
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (entry.target.id === 'hero' && highlightAboutPending) {
+              highlightAbout();
+              highlightAboutPending = false;
+            } else if (entry.target.id === 'features' && highlightFeaturesPending) {
+              highlightFeatures();
+              highlightFeaturesPending = false;
+            }
+          }
+        });
+      }, observerOptions);
+
+      // Observe the sections
+      window.addEventListener('DOMContentLoaded', () => {
+        const heroSection = document.getElementById('hero');
+        const featuresSection = document.getElementById('features');
+        if (heroSection) observer.observe(heroSection);
+        if (featuresSection) observer.observe(featuresSection);
+
+        // Check hash on load
+        const hash = window.location.hash;
+        if (hash === '#hero') {
+          highlightAboutPending = true;
+          // Fallback if already visible
+          setTimeout(() => {
+            if (highlightAboutPending) {
+              highlightAbout();
+              highlightAboutPending = false;
+            }
+          }, 600);
+        } else if (hash === '#features') {
+          highlightFeaturesPending = true;
+          // Fallback if already visible
+          setTimeout(() => {
+            if (highlightFeaturesPending) {
+              highlightFeatures();
+              highlightFeaturesPending = false;
+            }
+          }, 600);
+        }
+      });
+
+      function handleLinkClick(hash) {
+        if (hash === '#hero') {
+          highlightAboutPending = true;
+          // Trigger fallback check in case we're already scrolled to the target
+          setTimeout(() => {
+            if (highlightAboutPending) {
+              highlightAbout();
+              highlightAboutPending = false;
+            }
+          }, 100);
+        } else if (hash === '#features') {
+          highlightFeaturesPending = true;
+          // Trigger fallback check
+          setTimeout(() => {
+            if (highlightFeaturesPending) {
+              highlightFeatures();
+              highlightFeaturesPending = false;
+            }
+          }, 100);
+        }
+      }
+
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash;
+        handleLinkClick(hash);
+      });
+
+      // Catch manual clicks to handle the case where hash is already set
+      document.querySelectorAll('a[href*="#hero"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          handleLinkClick('#hero');
+        });
+      });
+
+      document.querySelectorAll('a[href*="#features"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          handleLinkClick('#features');
+        });
+      });
+    </script>
+</body>
+</html>

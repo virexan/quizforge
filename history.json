@@ -1,0 +1,443 @@
+[
+  {
+    "id": "9ba51b86-2526-4377-997e-685f3d51832c",
+    "date": "2026-06-15",
+    "time": "13:50",
+    "topic": "hobby",
+    "difficulty": "Medium",
+    "score": 5,
+    "total": 5,
+    "percentage": 100,
+    "bookmarked": true
+  },
+  {
+    "id": "b35f1ee4-a0ee-4f08-8e2f-8d869aadc998",
+    "date": "2026-06-15",
+    "time": "13:52",
+    "topic": "doll",
+    "difficulty": "Medium",
+    "score": 2,
+    "total": 5,
+    "percentage": 40
+  },
+  {
+    "id": "975bff29-177d-43f5-9ce0-6bfaed7830b5",
+    "date": "2026-06-15",
+    "time": "14:10",
+    "topic": "Notes: hero.jpg",
+    "difficulty": "Medium",
+    "score": 3,
+    "total": 5,
+    "percentage": 60
+  },
+  {
+    "id": "a0564d08-570f-448b-a1a7-211393504887",
+    "date": "2026-06-16",
+    "time": "12:23",
+    "topic": "rainbow",
+    "difficulty": "Medium",
+    "score": 1,
+    "total": 5,
+    "percentage": 20,
+    "bookmarked": false,
+    "quiz": [
+      {
+        "answer": "C",
+        "explanation": "Rainbows are formed when sunlight passes through raindrops, undergoing both refraction (bending) and internal reflection, which disperses the light into its spectrum of colors.",
+        "options": {
+          "A": "Atmospheric pressure changes",
+          "B": "Absorption of light by clouds",
+          "C": "Reflection and refraction of sunlight by water droplets",
+          "D": "Magnetic fields in the atmosphere"
+        },
+        "question": "What primary atmospheric phenomenon is responsible for the formation of a rainbow?"
+      },
+      {
+        "answer": "C",
+        "explanation": "The primary colors of a rainbow are universally known as Red, Orange, Yellow, Green, Blue, Indigo, and Violet (ROYGBIV), and pink is not one of these spectral colors.",
+        "options": {
+          "A": "Green",
+          "B": "Indigo",
+          "C": "Pink",
+          "D": "Orange"
+        },
+        "question": "Which of the following colors is NOT typically found in a primary rainbow's spectrum?"
+      },
+      {
+        "answer": "D",
+        "explanation": "Although a rainbow is theoretically a full circle, from the ground, the horizon blocks the lower portion, making it appear as an arc or a semi-circle.",
+        "options": {
+          "A": "A perfect circle",
+          "B": "A straight line",
+          "C": "A parabolic curve",
+          "D": "An arc or a semi-circle"
+        },
+        "question": "From an observer's perspective on the ground, what shape does a rainbow typically appear to be?"
+      },
+      {
+        "answer": "C",
+        "explanation": "Rainbows are observed when sunlight illuminates raindrops, requiring the sun to be positioned behind the viewer and the rain to be in front.",
+        "options": {
+          "A": "During a clear, sunny day with no clouds.",
+          "B": "With the sun directly in front of the observer and rain behind them.",
+          "C": "With the sun behind the observer and rain in front of them.",
+          "D": "At night during a light drizzle."
+        },
+        "question": "Under what specific conditions is an observer most likely to see a rainbow?"
+      },
+      {
+        "answer": "C",
+        "explanation": "A secondary rainbow results from light reflecting twice inside the raindrops, which causes the order of its colors to be inverted relative to the primary rainbow.",
+        "options": {
+          "A": "It is formed by moonlight instead of sunlight.",
+          "B": "Its colors are generally brighter and more intense.",
+          "C": "Its colors are reversed compared to the primary rainbow.",
+          "D": "It appears closer to the observer and is physically reachable."
+        },
+        "question": "What is a key characteristic that distinguishes a secondary (double) rainbow from a primary rainbow?"
+      }
+    ],
+    "results": [
+      {
+        "question": "What primary atmospheric phenomenon is responsible for the formation of a rainbow?",
+        "options": {
+          "A": "Atmospheric pressure changes",
+          "B": "Absorption of light by clouds",
+          "C": "Reflection and refraction of sunlight by water droplets",
+          "D": "Magnetic fields in the atmosphere"
+        },
+        "correct": "C",
+        "user_answer": "B",
+        "is_correct": false,
+        "explanation": "Rainbows are formed when sunlight passes through raindrops, undergoing both refraction (bending) and internal reflection, which disperses the light into its spectrum of colors."
+      },
+      {
+        "question": "Which of the following colors is NOT typically found in a primary rainbow's spectrum?",
+        "options": {
+          "A": "Green",
+          "B": "Indigo",
+          "C": "Pink",
+          "D": "Orange"
+        },
+        "correct": "C",
+        "user_answer": "A",
+        "is_correct": false,
+        "explanation": "The primary colors of a rainbow are universally known as Red, Orange, Yellow, Green, Blue, Indigo, and Violet (ROYGBIV), and pink is not one of these spectral colors."
+      },
+      {
+        "question": "From an observer's perspective on the ground, what shape does a rainbow typically appear to be?",
+        "options": {
+          "A": "A perfect circle",
+          "B": "A straight line",
+          "C": "A parabolic curve",
+          "D": "An arc or a semi-circle"
+        },
+        "correct": "D",
+        "user_answer": "C",
+        "is_correct": false,
+        "explanation": "Although a rainbow is theoretically a full circle, from the ground, the horizon blocks the lower portion, making it appear as an arc or a semi-circle."
+      },
+      {
+        "question": "Under what specific conditions is an observer most likely to see a rainbow?",
+        "options": {
+          "A": "During a clear, sunny day with no clouds.",
+          "B": "With the sun directly in front of the observer and rain behind them.",
+          "C": "With the sun behind the observer and rain in front of them.",
+          "D": "At night during a light drizzle."
+        },
+        "correct": "C",
+        "user_answer": "C",
+        "is_correct": true,
+        "explanation": "Rainbows are observed when sunlight illuminates raindrops, requiring the sun to be positioned behind the viewer and the rain to be in front."
+      },
+      {
+        "question": "What is a key characteristic that distinguishes a secondary (double) rainbow from a primary rainbow?",
+        "options": {
+          "A": "It is formed by moonlight instead of sunlight.",
+          "B": "Its colors are generally brighter and more intense.",
+          "C": "Its colors are reversed compared to the primary rainbow.",
+          "D": "It appears closer to the observer and is physically reachable."
+        },
+        "correct": "C",
+        "user_answer": "A",
+        "is_correct": false,
+        "explanation": "A secondary rainbow results from light reflecting twice inside the raindrops, which causes the order of its colors to be inverted relative to the primary rainbow."
+      }
+    ]
+  },
+  {
+    "id": "ff3fd4c6-2c60-4a2b-9104-d644d8262bdd",
+    "date": "2026-06-16",
+    "time": "12:23",
+    "topic": "rainbow",
+    "difficulty": "Medium",
+    "score": 1,
+    "total": 5,
+    "percentage": 20,
+    "bookmarked": false,
+    "quiz": [
+      {
+        "answer": "C",
+        "explanation": "Rainbows are formed when sunlight passes through raindrops, undergoing both refraction (bending) and internal reflection, which disperses the light into its spectrum of colors.",
+        "options": {
+          "A": "Atmospheric pressure changes",
+          "B": "Absorption of light by clouds",
+          "C": "Reflection and refraction of sunlight by water droplets",
+          "D": "Magnetic fields in the atmosphere"
+        },
+        "question": "What primary atmospheric phenomenon is responsible for the formation of a rainbow?"
+      },
+      {
+        "answer": "C",
+        "explanation": "The primary colors of a rainbow are universally known as Red, Orange, Yellow, Green, Blue, Indigo, and Violet (ROYGBIV), and pink is not one of these spectral colors.",
+        "options": {
+          "A": "Green",
+          "B": "Indigo",
+          "C": "Pink",
+          "D": "Orange"
+        },
+        "question": "Which of the following colors is NOT typically found in a primary rainbow's spectrum?"
+      },
+      {
+        "answer": "D",
+        "explanation": "Although a rainbow is theoretically a full circle, from the ground, the horizon blocks the lower portion, making it appear as an arc or a semi-circle.",
+        "options": {
+          "A": "A perfect circle",
+          "B": "A straight line",
+          "C": "A parabolic curve",
+          "D": "An arc or a semi-circle"
+        },
+        "question": "From an observer's perspective on the ground, what shape does a rainbow typically appear to be?"
+      },
+      {
+        "answer": "C",
+        "explanation": "Rainbows are observed when sunlight illuminates raindrops, requiring the sun to be positioned behind the viewer and the rain to be in front.",
+        "options": {
+          "A": "During a clear, sunny day with no clouds.",
+          "B": "With the sun directly in front of the observer and rain behind them.",
+          "C": "With the sun behind the observer and rain in front of them.",
+          "D": "At night during a light drizzle."
+        },
+        "question": "Under what specific conditions is an observer most likely to see a rainbow?"
+      },
+      {
+        "answer": "C",
+        "explanation": "A secondary rainbow results from light reflecting twice inside the raindrops, which causes the order of its colors to be inverted relative to the primary rainbow.",
+        "options": {
+          "A": "It is formed by moonlight instead of sunlight.",
+          "B": "Its colors are generally brighter and more intense.",
+          "C": "Its colors are reversed compared to the primary rainbow.",
+          "D": "It appears closer to the observer and is physically reachable."
+        },
+        "question": "What is a key characteristic that distinguishes a secondary (double) rainbow from a primary rainbow?"
+      }
+    ],
+    "results": [
+      {
+        "question": "What primary atmospheric phenomenon is responsible for the formation of a rainbow?",
+        "options": {
+          "A": "Atmospheric pressure changes",
+          "B": "Absorption of light by clouds",
+          "C": "Reflection and refraction of sunlight by water droplets",
+          "D": "Magnetic fields in the atmosphere"
+        },
+        "correct": "C",
+        "user_answer": "B",
+        "is_correct": false,
+        "explanation": "Rainbows are formed when sunlight passes through raindrops, undergoing both refraction (bending) and internal reflection, which disperses the light into its spectrum of colors."
+      },
+      {
+        "question": "Which of the following colors is NOT typically found in a primary rainbow's spectrum?",
+        "options": {
+          "A": "Green",
+          "B": "Indigo",
+          "C": "Pink",
+          "D": "Orange"
+        },
+        "correct": "C",
+        "user_answer": "A",
+        "is_correct": false,
+        "explanation": "The primary colors of a rainbow are universally known as Red, Orange, Yellow, Green, Blue, Indigo, and Violet (ROYGBIV), and pink is not one of these spectral colors."
+      },
+      {
+        "question": "From an observer's perspective on the ground, what shape does a rainbow typically appear to be?",
+        "options": {
+          "A": "A perfect circle",
+          "B": "A straight line",
+          "C": "A parabolic curve",
+          "D": "An arc or a semi-circle"
+        },
+        "correct": "D",
+        "user_answer": "C",
+        "is_correct": false,
+        "explanation": "Although a rainbow is theoretically a full circle, from the ground, the horizon blocks the lower portion, making it appear as an arc or a semi-circle."
+      },
+      {
+        "question": "Under what specific conditions is an observer most likely to see a rainbow?",
+        "options": {
+          "A": "During a clear, sunny day with no clouds.",
+          "B": "With the sun directly in front of the observer and rain behind them.",
+          "C": "With the sun behind the observer and rain in front of them.",
+          "D": "At night during a light drizzle."
+        },
+        "correct": "C",
+        "user_answer": "C",
+        "is_correct": true,
+        "explanation": "Rainbows are observed when sunlight illuminates raindrops, requiring the sun to be positioned behind the viewer and the rain to be in front."
+      },
+      {
+        "question": "What is a key characteristic that distinguishes a secondary (double) rainbow from a primary rainbow?",
+        "options": {
+          "A": "It is formed by moonlight instead of sunlight.",
+          "B": "Its colors are generally brighter and more intense.",
+          "C": "Its colors are reversed compared to the primary rainbow.",
+          "D": "It appears closer to the observer and is physically reachable."
+        },
+        "correct": "C",
+        "user_answer": "A",
+        "is_correct": false,
+        "explanation": "A secondary rainbow results from light reflecting twice inside the raindrops, which causes the order of its colors to be inverted relative to the primary rainbow."
+      }
+    ]
+  },
+  {
+    "id": "0a42b01f-0134-4a9a-8d09-90abbc54c8d7",
+    "date": "2026-06-18",
+    "time": "17:04",
+    "topic": "llm",
+    "difficulty": "Medium",
+    "score": 2,
+    "total": 5,
+    "percentage": 40,
+    "bookmarked": true,
+    "quiz": [
+      {
+        "answer": "C",
+        "explanation": "LLMs are characterized by their massive scale in terms of parameters and the extensive textual data they are trained on, enabling them to understand and generate human-like language.",
+        "hint": "Consider what the 'Large' and 'Language' in LLM imply about their architecture and training.",
+        "options": {
+          "A": "Small neural networks optimized for image recognition tasks.",
+          "B": "Models designed exclusively for numerical data analysis and prediction.",
+          "C": "Deep learning models with billions of parameters, trained on vast text datasets.",
+          "D": "Statistical models primarily used for short-term weather forecasting."
+        },
+        "question": "What is a primary characteristic defining Large Language Models (LLMs)?"
+      },
+      {
+        "answer": "C",
+        "explanation": "The Transformer architecture, introduced in 2017, with its self-attention mechanisms, revolutionized sequence processing and is the backbone of most contemporary LLMs.",
+        "hint": "This architecture largely replaced previous sequential models for efficiently handling long-range dependencies in text data.",
+        "options": {
+          "A": "Recurrent Neural Networks (RNNs)",
+          "B": "Convolutional Neural Networks (CNNs)",
+          "C": "Transformer architecture with attention mechanisms",
+          "D": "Support Vector Machines (SVMs)"
+        },
+        "question": "Which architectural innovation is considered fundamental to the development of modern Large Language Models (LLMs)?"
+      },
+      {
+        "answer": "B",
+        "explanation": "LLMs excel at various natural language processing tasks, including creative text generation, accurate language translation, and concise document summarization.",
+        "hint": "Think about tasks that directly involve understanding, processing, or producing human communication.",
+        "options": {
+          "A": "Performing precise control of industrial machinery in factories.",
+          "B": "Generating human-like text, translating languages, and summarizing documents.",
+          "C": "Analyzing complex financial market trends for stock trading algorithms.",
+          "D": "Diagnosing severe medical conditions without requiring human physician oversight."
+        },
+        "question": "Which of the following is a common and prominent application of Large Language Models (LLMs)?"
+      },
+      {
+        "answer": "B",
+        "explanation": "LLMs learn language patterns, facts, and reasoning abilities by processing immense quantities of diverse, unstructured text and code data from various sources.",
+        "hint": "The 'Language' in LLM directly points to the type of input they are designed to process and learn from.",
+        "options": {
+          "A": "Only structured databases and spreadsheets containing numerical values.",
+          "B": "Vast amounts of unlabelled text and code scraped from the internet.",
+          "C": "Exclusive datasets of high-resolution images and videos.",
+          "D": "Sensory data streams from autonomous vehicle sensors."
+        },
+        "question": "What kind of data are Large Language Models (LLMs) primarily trained on?"
+      },
+      {
+        "answer": "C",
+        "explanation": "Hallucination is a known issue where LLMs can confidently present false or misleading information as fact, posing a significant challenge to their reliability.",
+        "hint": "Consider instances where an LLM might produce highly coherent responses that are factually unsound or entirely made up.",
+        "options": {
+          "A": "Their inability to generate any form of creative or novel text.",
+          "B": "Their perfect memory and guaranteed factual accuracy in all generated responses.",
+          "C": "The phenomenon of 'hallucination,' where they generate plausible but incorrect or fabricated information.",
+          "D": "Requiring minimal computational resources for training and deployment."
+        },
+        "question": "A significant challenge or limitation often associated with current Large Language Models (LLMs) is:"
+      }
+    ],
+    "results": [
+      {
+        "question": "What is a primary characteristic defining Large Language Models (LLMs)?",
+        "options": {
+          "A": "Small neural networks optimized for image recognition tasks.",
+          "B": "Models designed exclusively for numerical data analysis and prediction.",
+          "C": "Deep learning models with billions of parameters, trained on vast text datasets.",
+          "D": "Statistical models primarily used for short-term weather forecasting."
+        },
+        "correct": "C",
+        "user_answer": "C",
+        "is_correct": true,
+        "explanation": "LLMs are characterized by their massive scale in terms of parameters and the extensive textual data they are trained on, enabling them to understand and generate human-like language."
+      },
+      {
+        "question": "Which architectural innovation is considered fundamental to the development of modern Large Language Models (LLMs)?",
+        "options": {
+          "A": "Recurrent Neural Networks (RNNs)",
+          "B": "Convolutional Neural Networks (CNNs)",
+          "C": "Transformer architecture with attention mechanisms",
+          "D": "Support Vector Machines (SVMs)"
+        },
+        "correct": "C",
+        "user_answer": "B",
+        "is_correct": false,
+        "explanation": "The Transformer architecture, introduced in 2017, with its self-attention mechanisms, revolutionized sequence processing and is the backbone of most contemporary LLMs."
+      },
+      {
+        "question": "Which of the following is a common and prominent application of Large Language Models (LLMs)?",
+        "options": {
+          "A": "Performing precise control of industrial machinery in factories.",
+          "B": "Generating human-like text, translating languages, and summarizing documents.",
+          "C": "Analyzing complex financial market trends for stock trading algorithms.",
+          "D": "Diagnosing severe medical conditions without requiring human physician oversight."
+        },
+        "correct": "B",
+        "user_answer": "B",
+        "is_correct": true,
+        "explanation": "LLMs excel at various natural language processing tasks, including creative text generation, accurate language translation, and concise document summarization."
+      },
+      {
+        "question": "What kind of data are Large Language Models (LLMs) primarily trained on?",
+        "options": {
+          "A": "Only structured databases and spreadsheets containing numerical values.",
+          "B": "Vast amounts of unlabelled text and code scraped from the internet.",
+          "C": "Exclusive datasets of high-resolution images and videos.",
+          "D": "Sensory data streams from autonomous vehicle sensors."
+        },
+        "correct": "B",
+        "user_answer": "C",
+        "is_correct": false,
+        "explanation": "LLMs learn language patterns, facts, and reasoning abilities by processing immense quantities of diverse, unstructured text and code data from various sources."
+      },
+      {
+        "question": "A significant challenge or limitation often associated with current Large Language Models (LLMs) is:",
+        "options": {
+          "A": "Their inability to generate any form of creative or novel text.",
+          "B": "Their perfect memory and guaranteed factual accuracy in all generated responses.",
+          "C": "The phenomenon of 'hallucination,' where they generate plausible but incorrect or fabricated information.",
+          "D": "Requiring minimal computational resources for training and deployment."
+        },
+        "correct": "C",
+        "user_answer": "A",
+        "is_correct": false,
+        "explanation": "Hallucination is a known issue where LLMs can confidently present false or misleading information as fact, posing a significant challenge to their reliability."
+      }
+    ]
+  }
+]

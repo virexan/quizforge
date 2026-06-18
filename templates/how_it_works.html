@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizForge — How It Works (Interactive Tour)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='welcome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='how_it_works.css') }}">
+</head>
+<body>
+    <div class="starfield"></div>
+    <div class="bg-glow glow1"></div>
+    <div class="bg-glow glow2"></div>
+
+    <div class="ppt-wrapper">
+        <nav>
+            <a href="{{ url_for('welcome') }}" class="logo" style="text-decoration: none; color: inherit;">
+                 <img src="{{ url_for('static', filename='assets/logo.png') }}" class="logo-img">
+                 <h2>Quiz<span>Forge</span></h2>
+            </a>
+        </nav>
+
+        <div class="ppt-main">
+            <!-- Main Slide Card -->
+            <div class="ppt-slide-card">
+                <!-- Slide Progress Tracker -->
+                <div class="ppt-progress-bar">
+                    <div class="ppt-progress-fill" id="progress-fill"></div>
+                </div>
+
+                <!-- SLIDE 1: Define Topic -->
+                <div class="ppt-slide active" id="slide-1">
+                    <div class="ppt-step-badge">Step 1: Context Input</div>
+                    <div class="slide-split">
+                        <div class="slide-info-panel">
+                            <h3 class="ppt-title">Define Your <span>Study Topic</span></h3>
+                            <p class="ppt-desc">Specify any textbook topic, paste rough class lecture notes, or drag and drop files. The AI uses this textual anchor strictly to ensure context alignment.</p>
+                        </div>
+                        <div class="slide-visual-panel">
+                            <span style="font-size:0.75rem; color:#a78bfa; font-weight:700; margin-bottom:6px; display:block;">Enter Topic / Paste Notes</span>
+                            <textarea class="mock-textarea" readonly>Photosynthesis Light-Dependent Reactions:
+Light energy is absorbed by chlorophyll, exciting electrons. These flow through the Electron Transport Chain (ETC) inside the thylakoid membrane, synthesizing ATP and NADPH.</textarea>
+                            <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.72rem; color:#64748b;">
+                                <span>Characters: 215 / 2000</span>
+                                <span>Source: Notes Text</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: Voice Dictation -->
+                <div class="ppt-slide" id="slide-2">
+                    <div class="ppt-step-badge">Step 2: Voice Dictation</div>
+                    <div class="slide-split">
+                        <div class="slide-info-panel">
+                            <h3 class="ppt-title">Hands-free <span>Voice Input</span></h3>
+                            <p class="ppt-desc">Don't feel like typing? Hit the microphone button next to the topic input. Dictate your thoughts, and our local voice recognition fills the details for you.</p>
+                        </div>
+                        <div class="slide-visual-panel" style="text-align: center;">
+                            <button type="button" class="mic-simulate-btn" id="simulate-mic-btn" onclick="startVoiceSimulation()">🎙️</button>
+                            <span id="voice-simulate-status" style="font-size:0.8rem; color:#ef4444; font-weight:700; display:block; margin:6px 0;">Click to speak</span>
+                            <textarea class="mock-textarea" id="simulate-mic-text" placeholder="Speak your topic..." readonly></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3: Multilingual Quizzing -->
+                <div class="ppt-slide" id="slide-3">
+                    <div class="ppt-step-badge">Step 3: Multi-Language</div>
+                    <div class="slide-split">
+                        <div class="slide-info-panel">
+                            <h3 class="ppt-title">Learn in <span>Your Language</span></h3>
+                            <p class="ppt-desc">Select from several languages including English, Hindi, Spanish, French, Bengali, and Telugu. The AI translates questions, hints, and analogies automatically.</p>
+                        </div>
+                        <div class="slide-visual-panel">
+                            <label style="font-size:0.75rem; color:#94a3b8; font-weight:700;">Select Language</label>
+                            <select class="mock-textarea" style="height:45px; margin:8px 0;" onchange="simulateLanguageChange(this)">
+                                <option value="en">English (US)</option>
+                                <option value="hi">Hindi (हिन्दी)</option>
+                                <option value="es">Spanish (Español)</option>
+                                <option value="fr">French (Français)</option>
+                            </select>
+                            <div class="language-badge" id="lang-mock-output">
+                                Selected Language: English (US)<br>
+                                "Where does photosynthesis occur?"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: AI Forge -->
+                <div class="ppt-slide" id="slide-4">
+                    <div class="ppt-step-badge">Step 4: AI Question Forge</div>
+                    <div class="slide-split">
+                        <div class="slide-info-panel">
+                            <h3 class="ppt-title">Google Gemini <span>AI Forge</span></h3>
+                            <p class="ppt-desc">Your inputs are processed. The bot instructs Gemini to write balanced multiple-choice questions, custom hints, and structural answer explanations.</p>
+                        </div>
+                        <div class="slide-visual-panel">
+                            <div class="forge-wrap">
+                                <div class="forge-orb"></div>
+                                <div class="forge-log" id="forge-logs">Consulting gemini-2.5-flash...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: Interactive MCQ Drills -->
+                <div class="ppt-slide" id="slide-5">
+                    <div class="ppt-step-badge">Step 5: Interactive Quiz</div>
+                    <div class="slide-split">
+                        <div class="slide-info-panel">
+                            <h3 class="ppt-title">Solve & Get <span>AI Analogy</span></h3>
+                            <p class="ppt-desc">Practice with the generated quiz. If a question is tricky, call the AI Tutor. It explains concepts using real-world analogies and mnemonics to boost memory recall.</p>
+                        </div>
+                        <div class="slide-visual-panel" style="justify-content: start;">
+                            <span style="font-weight:700; font-size:0.85rem; color:#c4b5fd; margin-bottom:8px; display:block;">Q: What excites electrons in Photosynthesis?</span>
+                            <div class="mock-option" onclick="clickMockOption(this, false)">A) Carbon Dioxide gas</div>
+                            <div class="mock-option" onclick="clickMockOption(this, true)">B) Light photons</div>
+                            <div class="mock-option" onclick="clickMockOption(this, false)">C) Water absorption</div>
+                            <div class="mock-tutor-bubble" id="tutor-bubble" style="display:none;">
+                                <strong>💡 AI Tutor Analogy:</strong> Think of electrons as <em>popcorn kernels</em>. Light photons act like the <em>heat</em>—when they hit, they pop the electrons into a high-energy excited state!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: Adaptive Scaling -->
+                <div class="ppt-slide" id="slide-6">
+                    <div class="ppt-step-badge">Step 6: Adaptive Challenge</div>
+                    <div class="slide-split">
+                        <div class="slide-info-panel">
+                            <h3 class="ppt-title">Smart <span>Adaptive Scaling</span></h3>
+                            <p class="ppt-desc">Struggling on a specific concept? Scoring below 80% on a topic auto-scales your next quiz on that topic to Hard difficulty, focusing on edge-cases.</p>
+                        </div>
+                        <div class="slide-visual-panel">
+                            <div class="adaptive-scale-card">
+                                <span style="font-size:0.75rem; color:#ef4444; font-weight:700; display:block; margin-bottom:6px;">PREVIOUS QUIZ SCORE: 40%</span>
+                                <div class="diff-indicator">DIFFICULTY: HARD</div>
+                                <span style="font-size:0.75rem; color:#64748b; display:block; margin-top:8px;">🔥 Adaptive Challenge Activated</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 7: Analytics & Time tracking -->
+                <div class="ppt-slide" id="slide-7">
+                    <div class="ppt-step-badge">Step 7: Speed & Time Tracking</div>
+                    <div class="slide-split">
+                        <div class="slide-info-panel">
+                            <h3 class="ppt-title">Study Time <span>Analytics</span></h3>
+                            <p class="ppt-desc">Track exactly how much time you spend per question. Visualize speed progress charts alongside accuracy ratings to improve efficiency.</p>
+                        </div>
+                        <div class="slide-visual-panel" style="justify-content: start;">
+                            <span style="font-size:0.75rem; color:#3b82f6; font-weight:700; display:block; margin-bottom:6px; text-align:center;">Quiz Time Spent Tracker (seconds)</span>
+                            <div class="mock-chart-container">
+                                <div class="mock-chart-bar" style="--h: 50%;"></div>
+                                <div class="mock-chart-bar" style="--h: 80%;"></div>
+                                <div class="mock-chart-bar" style="--h: 30%;"></div>
+                                <div class="mock-chart-bar" style="--h: 95%;"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-around;">
+                                <div class="mock-chart-label">Q1: 15s</div>
+                                <div class="mock-chart-label">Q2: 24s</div>
+                                <div class="mock-chart-label">Q3: 9s</div>
+                                <div class="mock-chart-label">Q4: 28s</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 8: Final Call to Action -->
+                <div class="ppt-slide" id="slide-8">
+                    <div class="ppt-step-badge" style="background:#10b981; border-color:#34d399; color:white;">Completed</div>
+                    <div style="flex-grow: 1; display:flex; flex-direction:column; justify-content:space-between;">
+                        <div style="text-align: center; margin-bottom: 5px;">
+                            <h3 class="ppt-title" style="font-size:1.8rem; margin:0 0 10px 0;">QuizForge <span>Study Sequence</span></h3>
+                            <p class="ppt-desc" style="font-size:0.92rem;">A fully connected loop to turn text into master-level recall.</p>
+                        </div>
+
+                        <!-- Connected workflow diagram -->
+                        <div class="flow-diagram-container">
+                            <svg class="connection-overlay">
+                                <path d="M 170 45 L 290 45" class="arrow-line" />
+                                <path d="M 430 45 L 550 45" class="arrow-line" />
+                                <path d="M 690 45 L 810 45" class="arrow-line" />
+                            </svg>
+                            
+                            <div class="flow-node">
+                                <h5>1. Input Info</h5>
+                                <p>Type text or dictate topic hands-free.</p>
+                            </div>
+                            <div class="flow-node">
+                                <h5>2. AI Forge</h5>
+                                <p>Gemini crafts MCQs & custom analogies.</p>
+                            </div>
+                            <div class="flow-node">
+                                <h5>3. Drills</h5>
+                                <p>Solve questions and see AI Tutor hints.</p>
+                            </div>
+                            <div class="flow-node">
+                                <h5>4. Adaptive</h5>
+                                <p>Auto scales difficulty based on history.</p>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; margin-bottom: 5px;">
+                            <h4 style="font-size:1.15rem; font-weight:800; color:white; margin:0 0 10px 0;">Ready to challenge yourself?</h4>
+                            <a href="{{ url_for('index') }}" class="primary-btn" style="padding:14px 40px; font-size:1rem; border-radius:12px; display:inline-block;">Generate Your Quiz Now ✨</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PPT Controls panel -->
+                <div class="ppt-controls">
+                    <button type="button" class="ppt-btn" id="prev-btn" onclick="changeSlide(-1)">← Back</button>
+                    <span class="ppt-counter" id="ppt-counter">Slide 1 of 8</span>
+                    <button type="button" class="ppt-btn ppt-btn-primary" id="next-btn" onclick="changeSlide(1)">Next Step →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 8;
+        let voiceInterval = null;
+
+        function changeSlide(direction) {
+            const nextSlide = currentSlide + direction;
+            if (nextSlide < 1 || nextSlide > totalSlides) return;
+
+            if (voiceInterval) {
+                clearInterval(voiceInterval);
+                voiceInterval = null;
+            }
+
+            const activePanel = document.getElementById('slide-' + currentSlide);
+            activePanel.classList.remove('active');
+
+            currentSlide = nextSlide;
+
+            const progressPct = (currentSlide / totalSlides) * 100;
+            document.getElementById('progress-fill').style.width = progressPct + '%';
+
+            setTimeout(() => {
+                const newPanel = document.getElementById('slide-' + currentSlide);
+                newPanel.classList.add('active');
+                
+                if (currentSlide === 4) {
+                    triggerForgeSimulation();
+                }
+            }, 100);
+
+            document.getElementById('ppt-counter').innerText = `Slide ${currentSlide} of ${totalSlides}`;
+            document.getElementById('prev-btn').disabled = currentSlide === 1;
+            
+            const nextBtn = document.getElementById('next-btn');
+            if (currentSlide === totalSlides) {
+                nextBtn.disabled = true;
+                nextBtn.innerText = "Enjoy Learning! ✓";
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.innerText = "Next Step →";
+            }
+        }
+
+        function startVoiceSimulation() {
+            const btn = document.getElementById('simulate-mic-btn');
+            const status = document.getElementById('voice-simulate-status');
+            const textarea = document.getElementById('simulate-mic-text');
+            
+            if (btn.classList.contains('listening')) return;
+            
+            btn.classList.add('listening');
+            status.innerText = "Listening...";
+            textarea.value = "";
+            
+            const textToType = "Deep learning neural network layers and activation functions.";
+            let index = 0;
+            
+            voiceInterval = setInterval(() => {
+                if (index < textToType.length) {
+                    textarea.value += textToType[index];
+                    index++;
+                } else {
+                    clearInterval(voiceInterval);
+                    btn.classList.remove('listening');
+                    status.innerText = "Done dictating!";
+                }
+            }, 50);
+        }
+
+        function simulateLanguageChange(select) {
+            const output = document.getElementById('lang-mock-output');
+            const translations = {
+                en: "Selected Language: English (US)<br>\"Where does photosynthesis occur?\"",
+                hi: "Selected Language: Hindi (हिन्दी)<br>\"प्रकाश संश्लेषण कहाँ होता है?\"",
+                es: "Selected Language: Spanish (Español)<br>\"¿Dónde ocurre la fotosíntesis?\"",
+                fr: "Selected Language: French (Français)<br>\"Où se produit la photosynthèse?\""
+            };
+            output.innerHTML = translations[select.value] || translations['en'];
+        }
+
+        function triggerForgeSimulation() {
+            const logEl = document.getElementById('forge-logs');
+            const logs = [
+                "Translating inputs...",
+                "Drafting 5 MCQ questions...",
+                "Compiling smart hints...",
+                "Constructing tutor analogies...",
+                "Formatting JSON response payload..."
+            ];
+            let step = 0;
+            logEl.innerText = "Gemini forge initialized...";
+            
+            const forgeInterval = setInterval(() => {
+                if (currentSlide !== 4) {
+                    clearInterval(forgeInterval);
+                    return;
+                }
+                if (step < logs.length) {
+                    logEl.innerText = logs[step];
+                    step++;
+                } else {
+                    logEl.innerText = "Quiz forging complete! Ready to load.";
+                    clearInterval(forgeInterval);
+                }
+            }, 800);
+        }
+
+        function clickMockOption(element, isCorrect) {
+            const container = element.parentElement;
+            container.querySelectorAll('.mock-option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+            });
+            
+            if (isCorrect) {
+                element.classList.add('correct');
+                document.getElementById('tutor-bubble').style.display = 'block';
+            } else {
+                element.classList.add('incorrect');
+                document.getElementById('tutor-bubble').style.display = 'none';
+            }
+        }
+
+        document.getElementById('prev-btn').disabled = true;
+    </script>
+</body>
+</html>

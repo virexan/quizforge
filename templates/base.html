@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}QuizForge{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="background-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+  </div>
+  <div class="container">
+    <header class="app-header">
+  <h1>✨ QuizForge</h1>
+  <p class="tagline">Turn any topic into a quiz, instantly.</p>
+  <nav class="main-nav">
+  <a href="{{ url_for('welcome') }}">Home</a>
+  <a href="{{ url_for('index') }}">New Quiz</a>
+  <a href="{{ url_for('my_quizzes') }}">History & Reflection</a>
+</nav>
+</header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      <p>Built with Python + Flask + Gemini AI</p>
+    </footer>
+  </div>
+</body>
+</html>

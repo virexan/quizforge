@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}QuizForge — {{ day }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('analysis', period='week') }}" class="back-link">← Back to calendar</a>
+
+<div class="card score-card">
+  <h2>{{ day }}</h2>
+  <p class="score-message">Overall average: {{ overall_avg }}% across {{ records|length }} quiz{{ 'zes' if records|length != 1 else '' }}</p>
+</div>
+
+<div class="card">
+  <h3>Topics covered today</h3>
+  <div class="options">
+    {% for t in topic_summary %}
+    <div class="option result-option {% if t.avg >= 80 %}correct{% elif t.avg < 50 %}incorrect{% endif %}">
+      <span class="option-text">{{ t.topic }} ({{ t.count }} quiz{{ 'zes' if t.count != 1 else '' }})</span>
+      <span class="badge">{{ t.avg }}%</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3>Quiz log</h3>
+  {% for r in records %}
+  <div class="question-card-mini">
+    <strong>{{ r.time }}</strong> — {{ r.topic }} ({{ r.difficulty }}) — {{ r.score }}/{{ r.total }} ({{ r.percentage }}%)
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

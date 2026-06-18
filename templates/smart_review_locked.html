@@ -1,0 +1,40 @@
+{% extends "dashboard_base.html" %}
+{% set active_page = "smart_review" %}
+{% block title %}QuizForge — Smart Review{% endblock %}
+
+{% block content %}
+<div class="create-card">
+  <div class="create-header">
+    <div class="create-icon">🎯</div>
+    <div>
+      <h2>Smart Review</h2>
+      <p>Auto-generate a quiz from your weakest topics.</p>
+    </div>
+  </div>
+
+  {% if error %}
+  <div class="alert">Couldn't generate your review quiz: {{ error }}</div>
+  {% endif %}
+
+  {% if count < 3 %}
+  <div class="locked-message">
+    <p class="locked-title">🔒 Not enough data yet</p>
+    <p class="locked-sub">
+      You've completed {{ count }} quiz{{ 'zes' if count != 1 else '' }} so far.
+      Take at least 3 quizzes so Smart Review can learn which topics you find trickiest —
+      then it'll automatically build a focused practice quiz for you.
+    </p>
+    <div class="locked-progress">
+      {% set progress_pct = (count / 3 * 100) | round %}
+      {% if progress_pct > 100 %}
+        {% set progress_pct = 100 %}
+      {% endif %}
+      <div class="locked-progress-bar"
+           style="--progress: {{ progress_pct }}%">
+      </div>
+    </div>
+    <a href="{{ url_for('index') }}" class="generate-btn locked-cta">Create a Quiz</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

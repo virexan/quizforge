@@ -1,0 +1,428 @@
+{% extends "dashboard_base.html" %}
+{% set active_page = "analysis" %}
+{% block title %}QuizForge — Analysis{% endblock %}
+
+{% block content %}
+<div class="analysis-header">
+  <div>
+    <h2>Analysis</h2>
+    <p>Track your performance and improve every day.</p>
+  </div>
+</div>
+
+<div class="period-tabs">
+  <a href="{{ url_for('analysis', period='day') }}" class="period-tab {% if period == 'day' %}active{% endif %}">Day</a>
+  <a href="{{ url_for('analysis', period='week') }}" class="period-tab {% if period == 'week' %}active{% endif %}">Week</a>
+  <a href="{{ url_for('analysis', period='month') }}" class="period-tab {% if period == 'month' %}active{% endif %}">Month</a>
+  <a href="{{ url_for('analysis', period='year') }}" class="period-tab {% if period == 'year' %}active{% endif %}">Year</a>
+  <form action="{{ url_for('analysis_custom') }}" method="GET" class="custom-range-form">
+    <input type="date" name="start" required>
+    <span>to</span>
+    <input type="date" name="end" required>
+    <button type="submit" class="period-tab custom-tab">Custom</button>
+  </form>
+</div>
+
+{% if not has_data %}
+<div class="create-card">
+  <p class="empty-state">No quizzes recorded for "{{ title }}" yet. <a href="{{ url_for('index') }}">Create one →</a></p>
+</div>
+{% else %}
+<div class="analysis-kpi-row">
+
+  <div class="kpi-card">
+      <span class="kpi-icon">📚</span>
+      <h2>{{ total_quizzes }}</h2>
+      <p>Total Quizzes</p>
+  </div>
+
+  <div class="kpi-card">
+      <span class="kpi-icon">🎯</span>
+      <h2>{{ overall_avg }}%</h2>
+      <p>Accuracy</p>
+  </div>
+
+  <div class="kpi-card">
+      <span class="kpi-icon">⚡</span>
+      <h2>{{ weak_areas|length }}</h2>
+      <p>Weak Topics</p>
+  </div>
+
+  <div class="kpi-card">
+      <span class="kpi-icon">🔥</span>
+      <h2>{{ trend|length }}</h2>
+      <p>Study Sessions</p>
+  </div>
+
+  <div class="kpi-card">
+      <span class="kpi-icon">🏆</span>
+      <h2>{{ performance_rating }}</h2>
+      <p>Performance Rating</p>
+  </div>
+
+</div>
+
+<div class="analysis-stats-row">
+  <div class="panel-card mini-stat">
+    <p class="mini-stat-label">📈 Daily Growth</p>
+    {% if improvement is not none %}
+      <p class="mini-stat-value {{ 'text-green' if improvement > 0 else 'text-red' if improvement < 0 else '' }}">
+        {{ '+' if improvement > 0 else '' }}{{ improvement }}%
+      </p>
+      <p class="mini-stat-sub">Compared to yesterday</p>
+    {% else %}
+      <p class="mini-stat-value" style="color: var(--text-muted);">N/A</p>
+      <p class="mini-stat-sub">No previous day data</p>
+    {% endif %}
+  </div>
+
+  <div class="panel-card mini-stat">
+    <p class="mini-stat-label">⚡ Learning Efficiency</p>
+    <p class="mini-stat-value">{{ overall_efficiency }}%</p>
+    <p class="mini-stat-sub">Avg. Time: {{ avg_time_str }}</p>
+  </div>
+
+  <div class="panel-card mini-stat">
+    <p class="mini-stat-label">🏆 Perfection Rate</p>
+    <p class="mini-stat-value">{{ perfection_rate }}%</p>
+    <p class="mini-stat-sub">{{ perfect_count }} of {{ total_quizzes }} perfect</p>
+  </div>
+</div>
+
+<div class="analysis-grid">
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <div class="panel-card">
+      <h3>Score Trend</h3>
+      <canvas id="trend-chart" height="160"></canvas>
+      <div class="chart-legend" style="display: flex; gap: 15px; justify-content: center; font-size: 0.8rem; margin-top: 10px; color: var(--text-muted);">
+        <span><span class="dot dot-green" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; margin-right:4px;"></span> Good (>=80%)</span>
+        <span><span class="dot dot-yellow" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#f59e0b; margin-right:4px;"></span> Average (50-79%)</span>
+        <span><span class="dot dot-red" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#ef4444; margin-right:4px;"></span> Review (<50%)</span>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>Study Duration & Speed Trend</h3>
+      <canvas id="duration-chart" height="160"></canvas>
+      <p style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 10px; margin-bottom: 0;">Shows the total time spent in seconds per quiz attempt. Consistently faster attempts build fluent recall!</p>
+    </div>
+  </div>
+
+  <div class="panel-card calendar-mini-card">
+    <h3>{{ today.strftime('%B %Y') }}</h3>
+    <div class="mini-calendar">
+      {% for wd in ['S','M','T','W','T','F','S'] %}<div class="mini-cal-wd">{{ wd }}</div>{% endfor %}
+      {% for week in weeks %}{% for day in week %}
+        {% if day.avg is not none %}
+        <a href="{{ url_for('analysis', period=day.date.isoformat()) }}" 
+           class="mini-cal-day {% if not day.in_month %}mini-cal-outside{% endif %} {% if day.date == today %}mini-cal-today{% endif %} has-quizzes"
+           title="View daily analysis ({{ day.avg }}% accuracy)">
+          {{ day.date.day }}
+          <span class="mini-cal-dot {% if day.avg >= 80 %}dot-green{% elif day.avg >= 50 %}dot-yellow{% else %}dot-red{% endif %}"></span>
+        </a>
+        {% else %}
+        <div class="mini-cal-day {% if not day.in_month %}mini-cal-outside{% endif %} {% if day.date == today %}mini-cal-today{% endif %}">
+          {{ day.date.day }}
+        </div>
+        {% endif %}
+      {% endfor %}{% endfor %}
+    </div>
+    <div class="mini-legend">
+      <span><span class="dot dot-green"></span> 80-100%</span>
+      <span><span class="dot dot-yellow"></span> 60-79%</span>
+      <span><span class="dot dot-red"></span> Below 60%</span>
+    </div>
+  </div>
+</div>
+
+<div class="analysis-grid-2">
+  <div class="panel-card">
+    <h3>Topic Distribution</h3>
+    <canvas id="topicPieChart"></canvas>
+  </div>
+
+  <div class="panel-card">
+    <h3>Subject / Topic Performance</h3>
+    <div class="topic-bars">
+      {% for t in topic_summary %}
+      <div class="topic-bar-row">
+        <span class="topic-bar-label">{{ t.topic }}</span>
+        <div class="topic-bar-track">
+          <div class="topic-bar-fill {{ 'fill-green' if t.avg >= 80 else 'fill-yellow' if t.avg >= 50 else 'fill-red' }}"
+               data-width="{{ t.avg|int }}">
+          </div>
+        </div>
+        <span class="topic-bar-pct">
+          {{ t.avg }}%
+          <span class="{{ 'text-green' if t.avg >= 80 else 'text-yellow' if t.avg >= 50 else 'text-red' }}" style="font-size: 0.75rem; font-weight: 500;">
+            {% if t.avg >= 80 %}(Good)
+            {% elif t.avg >= 50 %}(Average)
+            {% else %}(Review)
+            {% endif %}
+          </span>
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="analysis-grid-3">
+  <div class="panel-card">
+    <h3>Learning Radar</h3>
+    <canvas id="radarChart"></canvas>
+  </div>
+  
+  <div class="panel-card">
+    <h3>⚠️ Weak Areas</h3>
+    <div class="weak-list">
+      {% for w in weak_areas %}
+      <div class="weak-item">
+        <span>{{ loop.index }}. {{ w.topic }}</span>
+        <span class="weak-pct">{{ w.avg }}%</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="panel-card">
+    <h3>By Difficulty</h3>
+    <div class="topic-bars">
+      {% for d in difficulty_summary %}
+      <div class="topic-bar-row">
+        <span class="topic-bar-label">{{ d.difficulty }}</span>
+        <div class="topic-bar-track">
+          <div class="topic-bar-fill {{ 'fill-green' if d.avg >= 80 else 'fill-yellow' if d.avg >= 50 else 'fill-red' }}"
+               data-width="{{ d.avg|int }}">
+          </div>
+        </div>
+        <span class="topic-bar-pct">
+          {{ d.avg }}%
+          <span class="{{ 'text-green' if d.avg >= 80 else 'text-yellow' if d.avg >= 50 else 'text-red' }}" style="font-size: 0.75rem; font-weight: 500;">
+            {% if d.avg >= 80 %}(Good)
+            {% elif d.avg >= 50 %}(Average)
+            {% else %}(Review)
+            {% endif %}
+          </span>
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% if roadmap %}
+<div class="panel-card roadmap-card" style="margin-top: 20px;">
+  <div class="roadmap-header">
+    <div class="roadmap-title-row">
+      <span class="roadmap-icon">🏆</span>
+      <div>
+        <h3>AI Personal Study Path</h3>
+        <p class="roadmap-subtitle">Custom-crafted for your weak areas</p>
+      </div>
+    </div>
+    <div class="level-badge">
+      <span class="level-badge-rank">Rank:</span>
+      <span class="level-badge-title">{{ roadmap.level_title }}</span>
+    </div>
+  </div>
+
+  <div class="level-progress-container">
+    <div class="level-progress-text">
+      <span>Progress to Next Rank</span>
+      <span>{{ roadmap.level_progress }}%</span>
+    </div>
+    <div class="level-progress-bar">
+      <div class="level-progress-fill" style="width: {{ roadmap.level_progress }}%;"></div>
+    </div>
+    <p class="level-progress-sub">{{ roadmap.progress_text }}</p>
+  </div>
+
+  <div class="roadmap-review-box">
+    {{ roadmap.review_html | safe }}
+  </div>
+
+  <div class="roadmap-timeline">
+    <h4>📍 Actionable Milestones</h4>
+    <div class="timeline-steps">
+      {% for m in roadmap.milestones %}
+      <div class="timeline-step">
+        <div class="step-number">{{ loop.index }}</div>
+        <div class="step-content">
+          <h5>{{ m.title }}</h5>
+          <p>{{ m.description }}</p>
+          <div class="step-footer">
+            <span class="step-tag">{{ m.topic }}</span>
+            <form action="{{ url_for('generate') }}" method="POST" style="display:inline;">
+              <input type="hidden" name="topic" value="{{ m.topic }}">
+              <input type="hidden" name="num_questions" value="5">
+              <input type="hidden" name="difficulty" value="Medium">
+              <button type="submit" class="step-btn">⚡ Start Practice Quiz</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if has_data and trend %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script id="trend-data" type="application/json">
+  {{ trend | tojson | safe }}
+</script>
+<script>
+  const trendData = JSON.parse(document.getElementById('trend-data').textContent);
+  const ctx = document.getElementById('trend-chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: trendData.map(t => t.date.slice(5)),
+      datasets: [{
+        label: 'Score %',
+        data: trendData.map(t => t.percentage),
+        borderColor: '#8b5cf6',
+        backgroundColor: 'rgba(139,92,246,0.1)',
+        fill: true,
+        tension: 0.3,
+        pointBackgroundColor: trendData.map(t => t.percentage >= 80 ? '#10b981' : t.percentage >= 50 ? '#f59e0b' : '#ef4444'),
+        pointBorderColor: trendData.map(t => t.percentage >= 80 ? '#10b981' : t.percentage >= 50 ? '#f59e0b' : '#ef4444'),
+        pointRadius: 6,
+        pointHoverRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { min: 0, max: 100, ticks: { color: '#9ca3af' }, grid: { color: 'rgba(255,255,255,.05)' } },
+        x: { ticks: { color: '#9ca3af' }, grid: { display: false } }
+      }
+    }
+  });
+
+  // Study Duration chart
+  const durationCtx = document.getElementById('duration-chart').getContext('2d');
+  new Chart(durationCtx, {
+    type: 'line',
+    data: {
+      labels: trendData.map(t => t.date.slice(5)),
+      borderColor: '#3b82f6',
+      datasets: [{
+        label: 'Duration (seconds)',
+        data: trendData.map(t => t.time_spent),
+        borderColor: '#3b82f6',
+        backgroundColor: 'rgba(59,130,246,0.1)',
+        fill: true,
+        tension: 0.3,
+        pointBackgroundColor: '#3b82f6',
+        pointBorderColor: '#3b82f6',
+        pointRadius: 5,
+        pointHoverRadius: 7
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { 
+          beginAtZero: true, 
+          ticks: { color: '#9ca3af' }, 
+          grid: { color: 'rgba(255,255,255,.05)' },
+          title: { display: true, text: 'Seconds', color: '#9ca3af', font: { size: 10 } }
+        },
+        x: { ticks: { color: '#9ca3af' }, grid: { display: false } }
+      }
+    }
+  });
+
+  const topicLabels = JSON.parse('{{ topic_summary|map(attribute="topic")|list|tojson|safe }}');
+
+const topicAverages = JSON.parse('{{ topic_summary|map(attribute="avg")|list|tojson|safe }}');
+
+const weakAreaLabels = JSON.parse('{{ weak_areas|map(attribute="topic")|list|tojson|safe }}');
+
+const weakAreaAverages = JSON.parse('{{ weak_areas|map(attribute="avg")|list|tojson|safe }}');
+
+const topicCtx = document.getElementById('topicPieChart');
+
+if(topicCtx){
+
+new Chart(topicCtx,{
+type:'doughnut',
+
+data:{
+labels: topicLabels,
+
+datasets:[{
+data: topicAverages,
+backgroundColor:[
+'#8b5cf6',
+'#3b82f6',
+'#06b6d4',
+'#ec4899',
+'#f59e0b'
+]
+}]
+},
+
+options:{
+plugins:{
+legend:{
+labels:{color:'#cbd5e1'}
+}
+}
+}
+});
+
+}
+const radarCtx = document.getElementById('radarChart');
+
+if(radarCtx){
+
+new Chart(radarCtx,{
+type:'radar',
+
+data:{
+labels: weakAreaLabels,
+
+datasets:[{
+label:'Performance',
+data: weakAreaAverages,
+
+backgroundColor:'rgba(139,92,246,.2)',
+borderColor:'#8b5cf6',
+borderWidth:2
+}]
+},
+
+options:{
+scales:{
+r:{
+min:0,
+max:100,
+grid:{color:'rgba(255,255,255,.1)'},
+pointLabels:{color:'#cbd5e1'}
+}
+},
+plugins:{
+legend:{
+labels:{color:'#cbd5e1'}
+}
+}
+}
+});
+
+}
+  document.querySelectorAll('.topic-bar-fill').forEach(bar => {
+    bar.style.width = bar.dataset.width + '%';
+});
+</script>
+{% endif %}
+{% endblock %}

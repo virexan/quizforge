@@ -1,0 +1,94 @@
+{% extends "dashboard_base.html" %}
+{% set active_page = "my_quizzes" %}
+{% block title %}QuizForge — My Quizzes{% endblock %}
+{% block content %}
+<div class="create-card">
+  <div class="create-header" style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 15px; margin-bottom: 24px;">
+    <div style="display: flex; align-items: center; gap: 16px;">
+      <div class="create-icon">📋</div>
+      <div>
+        <h2>My Quizzes</h2>
+        <p>{{ records|length }} quiz{{ 'zes' if records|length != 1 else '' }} taken so far.</p>
+      </div>
+    </div>
+    <div class="date-filter-wrapper" style="display: flex; align-items: center; gap: 10px;">
+      <label for="quiz-date-filter" style="font-size: 0.88rem; font-weight: 600; color: var(--text-muted);">Filter by Date:</label>
+      <input type="date" id="quiz-date-filter" style="background: rgba(5, 8, 22, 0.6); border: 1px solid rgba(120, 120, 255, 0.15); border-radius: 8px; color: white; padding: 8px 12px; font-family: inherit; font-size: 0.88rem; outline: none; transition: border-color 0.2s;">
+    </div>
+  </div>
+
+  <div id="filter-msg" style="display: none; background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.25); color: #c4b5fd; padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px;"></div>
+
+  {% if not records %}
+  <p class="empty-state">No quizzes yet. <a href="{{ url_for('index') }}">Create your first one →</a></p>
+  {% else %}
+  <div class="quiz-list">
+    {% for r in records %}
+    <div class="quiz-list-item" data-date="{{ r.date }}">
+      <div class="quiz-list-info">
+        <p class="quiz-list-topic">{{ r.topic }}</p>
+        <p class="quiz-list-meta">{{ r.date }} · {{ r.difficulty }} · {{ r.score }}/{{ r.total }} ({{ r.percentage }}%)</p>
+      </div>
+      <div class="quiz-list-actions">
+        <form action="{{ url_for('toggle_bookmark', record_id=r.id) }}" method="POST">
+          <button type="submit" class="icon-btn-small" title="Bookmark">{{ '🔖' if r.bookmarked else '🏷️' }}</button>
+        </form>
+        {% if r.quiz %}
+        <a href="{{ url_for('retake', record_id=r.id) }}" class="btn-small">Retake</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const dateFilter = document.getElementById('quiz-date-filter');
+  const quizItems = document.querySelectorAll('.quiz-list-item');
+  const filterMsg = document.getElementById('filter-msg');
+
+  if (dateFilter) {
+    // Focus styling
+    dateFilter.addEventListener('focus', () => {
+      dateFilter.style.borderColor = '#8b5cf6';
+    });
+    dateFilter.addEventListener('blur', () => {
+      dateFilter.style.borderColor = 'rgba(120, 120, 255, 0.15)';
+    });
+
+    // Filtering handler
+    dateFilter.addEventListener('change', function() {
+      const selectedDate = this.value;
+      if (!selectedDate) {
+        // Reset state
+        quizItems.forEach(item => item.style.display = 'flex');
+        filterMsg.style.display = 'none';
+        return;
+      }
+
+      let matchCount = 0;
+      quizItems.forEach(item => {
+        const itemDate = item.dataset.date;
+        if (itemDate === selectedDate) {
+          item.style.display = 'flex';
+          matchCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (matchCount === 0) {
+        // No match found -> show all like it is originally showing
+        quizItems.forEach(item => item.style.display = 'flex');
+        filterMsg.textContent = `ℹ️ No quizzes taken on ${selectedDate}. Showing all quizzes instead.`;
+        filterMsg.style.display = 'block';
+      } else {
+        filterMsg.style.display = 'none';
+      }
+    });
+  }
+</script>
+{% endblock %}

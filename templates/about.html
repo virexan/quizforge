@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizForge — About</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='welcome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+</head>
+<body>
+    <div class="starfield"></div>
+    <div class="bg-glow glow1"></div>
+    <div class="bg-glow glow2"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="{{ url_for('welcome') }}" class="logo" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+             <img src="{{ url_for('static', filename='assets/logo.png') }}" class="logo-img">
+             <h2>Quiz<span>Forge</span></h2>
+        </a>
+    </nav>
+
+    <div class="about-container">
+        <h2 class="section-title">About QuizForge</h2>
+        
+        <div class="about-card">
+            
+            <div class="about-section">
+                <h4>🚀 The Mission</h4>
+                <p>QuizForge was created to transform self-directed study by bridging the gap between passive reading and active recall. Traditional reading leaves students with an illusion of competence; QuizForge solves this by instantly forging custom tests out of notes, textbooks, and lectures.</p>
+                <p>We leverage generative artificial intelligence to craft precise, contextual multiple-choice questions, along with high-impact mnemonic keys and analogies that anchor knowledge in the student's memory.</p>
+            </div>
+
+            <div class="about-section">
+                <h4>💻 Our Technology Stack</h4>
+                <p>QuizForge is built using lightweight, highly-optimized open-source technologies to guarantee speed and reliability during high-stakes study sessions:</p>
+                
+                <div class="tech-list">
+                    <div class="tech-item">
+                        <span class="tech-icon">🤖</span>
+                        <div>
+                            <div class="tech-name">Google Gemini API</div>
+                            <div class="tech-desc">Gemini 2.5 Flash powers real-time quiz formatting and tutor explanations.</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">🐍</span>
+                        <div>
+                            <div class="tech-name">Flask (Python)</div>
+                            <div class="tech-desc">Micro backend routing and application state controller.</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">⚡</span>
+                        <div>
+                            <div class="tech-name">Jinja2 & CSS3</div>
+                            <div class="tech-desc">Dynamic HTML structures and dark/light glassmorphic layout engine.</div>
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-icon">📊</span>
+                        <div>
+                            <div class="tech-name">Chart.js</div>
+                            <div class="tech-desc">Dynamic SVG and canvas widgets for rendering score trends and radar performance.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-section" style="margin-top: 40px; text-align: center;">
+                <p style="color: #a78bfa; font-weight: 700;">Empower your learning path today with QuizForge.</p>
+                <a href="{{ url_for('index') }}" class="primary-btn" style="margin-top: 15px;">
+                    Get Started Now ✨
+                </a>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}QuizForge{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<script>
+  (function () {
+    const stored = localStorage.getItem('quizforge-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', stored);
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      btn.textContent = stored === 'light' ? '☀️' : '🌙';
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('quizforge-theme', next);
+        btn.textContent = next === 'light' ? '☀️' : '🌙';
+      });
+    });
+  })();
+</script>
+
+
+<body>
+  <div class="bg-glow glow1"></div>
+  <div class="bg-glow glow2"></div>
+
+  <header class="topbar">
+    <div style="display: flex; align-items: center; gap: 15px;">
+      {% if not show_sidebar %}
+      <a href="{{ url_for('index') }}" class="topbar-back-arrow" title="Back to Dashboard">←</a>
+      {% else %}
+      <a href="{{ url_for('welcome') }}" class="topbar-back-arrow" title="Back to Welcome Page">←</a>
+      {% endif %}
+      <a href="{{ url_for('welcome') }}" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span>Quiz<span class="accent">Forge</span></span>
+      </a>
+    </div>
+    <div class="topbar-actions">
+      {% if global_streak > 0 %}
+      <span class="streak-badge">🔥 {{ global_streak }}</span>
+      {% endif %}
+      <button type="button" class="icon-btn" id="theme-toggle" title="Toggle theme">🌙</button>
+
+      <a href="{{ url_for('index') }}" class="new-quiz-btn">+ New Quiz</a>
+    </div>
+  </header>
+
+  <div class="app-layout 
+    {% if show_sidebar %}
+      {% if has_sidepanel %}layout-with-sidepanel{% else %}layout-no-sidepanel{% endif %}
+    {% else %}
+      {% if has_sidepanel %}layout-no-sidebar-with-sidepanel{% else %}layout-full-width{% endif %}
+    {% endif %}">
+    
+    {% if show_sidebar %}
+    <aside class="sidebar">
+      <nav>
+        <a href="{{ url_for('index') }}" class="nav-item {% if active_page == 'create' %}active{% endif %}">✨ <span>New Quiz</span></a>
+        <a href="{{ url_for('my_quizzes') }}" class="nav-item {% if active_page == 'my_quizzes' %}active{% endif %}">📋 <span>My Quizzes</span></a>
+        <a href="{{ url_for('analysis', period='week') }}" class="nav-item {% if active_page == 'analysis' %}active{% endif %}">📊 <span>Analysis</span></a>
+        <a href="{{ url_for('bookmarks') }}" class="nav-item {% if active_page == 'bookmarks' %}active{% endif %}">🔖 <span>Bookmarks</span></a>
+        <a href="{{ url_for('profile') }}" class="nav-item {% if active_page == 'profile' %}active{% endif %}">👤 <span>Profile</span></a>
+        <a href="{{ url_for('settings') }}" class="nav-item {% if active_page == 'settings' %}active{% endif %}">⚙️ <span>Settings</span></a>
+      </nav>
+
+      <a href="{{ url_for('smart_review') }}" class="sidebar-promo sidebar-promo-link">
+        <h4>🎯 Smart Review</h4>
+        <p>Auto-generate a quiz from your weakest topics.</p>
+      </a>
+
+      <a href="{{ url_for('upgrade') }}" class="sidebar-promo sidebar-promo-link upgrade-promo">
+        <h4>⭐ Upgrade to Pro</h4>
+        <p>See what's coming next.</p>
+      </a>
+    </aside>
+    {% endif %}
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% block sidepanel %}{% endblock %}
+
+
+  </div> <!-- Closes div.app-layout -->
+
+  <!-- Add the scripts block here so child templates can inject scripts -->
+  {% block scripts %}{% endblock %}
+</body>
+</html>

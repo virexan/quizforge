@@ -1,0 +1,279 @@
+{% set has_sidepanel = true %}
+{% set show_sidebar = true %}
+{% extends "dashboard_base.html" %}
+{% set active_page = "create" %}
+{% block title %}QuizForge — Create a Quiz{% endblock %}
+
+{% block content %}
+<div class="create-card">
+  {% if error %}
+  <div class="alert">{{ error }}</div>
+  {% endif %}
+
+  <div class="create-header">
+    <div class="create-icon">📝</div>
+    <div>
+      <h2>Create Your Quiz ✨</h2>
+      <p>Turn any topic into a quiz instantly.</p>
+    </div>
+  </div>
+
+  <form action="{{ url_for('generate') }}" method="POST" id="quiz-form" enctype="multipart/form-data">
+
+    <label for="topic">Paste your text or type a topic</label>
+    <div style="position: relative; margin-bottom: 8px;">
+      <textarea id="topic" name="topic" rows="6" maxlength="2000"
+        placeholder="e.g. Photosynthesis, or paste your notes here..." style="padding-right: 55px; margin-bottom: 0;">{{ request.form.get('topic') or request.args.get('topic', '') }}</textarea>
+      <button type="button" id="voice-mic-btn" title="Dictate topic (Voice Input)" style="position: absolute; right: 15px; bottom: 15px; background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3); color: white; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: all 0.3s; z-index: 5;">🎙️</button>
+    </div>
+    <div class="char-counter" style="margin-top: 0; margin-bottom: 12px;"><span id="char-count">0</span>/2000</div>
+
+    <label for="notes_file">Or upload your notes (image or PDF)</label>
+    <div class="file-upload">
+      <span class="upload-icon">⬆️</span>
+      <label for="notes_file" class="file-btn">Choose File</label>
+      <input type="file" id="notes_file" name="notes_file" accept="image/png,image/jpeg,image/webp,.pdf">
+      <span id="file-name">No file chosen</span>
+    </div>
+    <p class="hint">✨ Take a photo of a textbook page or upload a PDF of your notes — Gemini will read it directly.</p>
+
+    <div class="form-row">
+      <div class="form-group" style="flex: 1;">
+        <label><span class="field-icon">❓</span> Questions</label>
+        <select id="num_questions" name="num_questions">
+          <option value="5">5</option>
+          <option value="7">7</option>
+          <option value="10">10</option>
+          <option value="custom">Custom...</option>
+        </select>
+        <div id="custom-questions-wrap" style="display: none; margin-top: 8px;">
+          <input type="number" id="custom_questions" name="custom_questions" min="1" max="25" value="5" style="padding: 10px; border-radius: 8px; background: var(--bg-input); border: 1px solid var(--border-soft); color: var(--text-main); font-family: inherit; font-size: 0.88rem; width: 100%;">
+        </div>
+      </div>
+      <div class="form-group" style="flex: 1;">
+        <label><span class="field-icon">📊</span> Difficulty</label>
+        <select id="difficulty" name="difficulty">
+          <option value="Easy">Easy</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex: 1.2;">
+        <label><span class="field-icon">🌐</span> Language</label>
+        <select id="language" name="language">
+          <option value="English" selected>English</option>
+          <option value="Hindi">Hindi (हिन्दी)</option>
+          <option value="Spanish">Spanish (Español)</option>
+          <option value="French">French (Français)</option>
+          <option value="Bengali">Bengali (বাংলা)</option>
+          <option value="Telugu">Telugu (తెలుగు)</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="checkbox-label">
+      <input type="checkbox" name="include_extra" id="include_extra">
+      Also include related questions beyond my notes (scaled to difficulty)
+    </label>
+
+    <button type="submit" id="generate-btn" class="generate-btn">Generate Quiz ✨</button>
+  </form>
+
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p>Generating your quiz...</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block sidepanel %}
+<aside class="right-panel">
+  <!-- Rewards card -->
+  <div class="panel-card rewards-card" style="border: 1px solid rgba(139,92,246,0.3); background: linear-gradient(135deg, rgba(8,12,35,0.95), rgba(139,92,246,0.05)); margin-bottom: 20px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+      <h3 style="margin:0; font-size:1.1rem; font-weight:800;">🏆 Study Rewards</h3>
+      <span style="font-size:0.75rem; color:#c4b5fd; font-weight:700; background:rgba(139,92,246,0.2); padding:3px 8px; border-radius:5px;">Level {{ level|default(1) }}</span>
+    </div>
+
+    <div style="margin-bottom:15px;">
+      <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:4px;">
+        <span>XP earned: <strong>{{ xp|default(0) }} XP</strong></span>
+        <span>{{ level_progress|default(0) }}% to next level</span>
+      </div>
+      <div style="height:6px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden;">
+        <div style="height:100%; width: {{ level_progress|default(0) }}%; background:linear-gradient(to right, #8b5cf6, #d946ef); border-radius:999px;"></div>
+      </div>
+    </div>
+
+    <div class="overview-row" style="margin-bottom:15px;">
+      <span>🔥 Active Streak</span>
+      <span style="color:#fb923c; font-weight:800;">{{ current_streak|default(0) }} Day{{ 's' if current_streak != 1 else '' }}</span>
+    </div>
+
+    <div>
+      <h4 style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:10px;">Recently Earned Badges</h4>
+      <div style="display:flex; gap:10px;">
+        {% if recent_badges %}
+          {% for b in recent_badges %}
+            <div class="badge-mini-icon" title="{{ b.name }}: {{ b.desc }}" style="width:36px; height:36px; border-radius:50%; background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.35); display:flex; align-items:center; justify-content:center; font-size:1.15rem; cursor:pointer;">
+              {{ b.icon }}
+            </div>
+          {% endfor %}
+        {% else %}
+          <p style="font-size:0.75rem; color:var(--text-faint); margin:0;">Complete quizzes to earn your first badge!</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-card tips-card" style="margin-bottom: 20px;">
+    <h3>✨ Quick Tip</h3>
+    <p id="tip-text">Paste a paragraph of notes for the most accurate questions.</p>
+  </div>
+
+  <div class="panel-card overview-card">
+    <h3>Quiz Overview</h3>
+    <div class="overview-row">
+      <span>📋 Total Questions</span>
+      <span id="ov-questions">5</span>
+    </div>
+    <div class="overview-row">
+      <span>❓ Question Type</span>
+      <span>Multiple Choice</span>
+    </div>
+    <div class="overview-row">
+      <span>📊 Difficulty</span>
+      <span id="ov-difficulty" class="diff-medium">Medium</span>
+    </div>
+    <div class="overview-row">
+      <span>⏱ Estimated Time</span>
+      <span id="ov-time">5 min</span>
+    </div>
+    <div class="overview-row">
+      <span>📄 Source</span>
+      <span id="ov-source">Text</span>
+    </div>
+  </div>
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const textarea = document.getElementById('topic');
+  const charCount = document.getElementById('char-count');
+  const numQuestions = document.getElementById('num_questions');
+  const difficulty = document.getElementById('difficulty');
+  const fileInput = document.getElementById('notes_file');
+  const fileName = document.getElementById('file-name');
+  const ovQuestions = document.getElementById('ov-questions');
+  const ovDifficulty = document.getElementById('ov-difficulty');
+  const ovTime = document.getElementById('ov-time');
+  const ovSource = document.getElementById('ov-source');
+
+  const tips = [
+    "Paste a paragraph of notes for the most accurate questions.",
+    "Upload a photo of a textbook page — Gemini reads it directly.",
+    "Try 'Hard' difficulty to challenge yourself before an exam.",
+    "Check 'related questions' to test concepts beyond your notes."
+  ];
+  document.getElementById('tip-text').textContent = tips[Math.floor(Math.random() * tips.length)];
+
+  charCount.textContent = textarea.value.length;
+  textarea.addEventListener('input', () => {
+    charCount.textContent = textarea.value.length;
+  });
+
+  // Speech Recognition Implementation
+  const micBtn = document.getElementById('voice-mic-btn');
+  if (micBtn) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      micBtn.style.display = 'none';
+    } else {
+      const recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.lang = 'en-US';
+
+      const langSelect = document.getElementById('language');
+      if (langSelect) {
+        langSelect.addEventListener('change', () => {
+          const langMap = {
+            'English': 'en-US',
+            'Hindi': 'hi-IN',
+            'Spanish': 'es-ES',
+            'French': 'fr-FR',
+            'Bengali': 'bn-IN',
+            'Telugu': 'te-IN'
+          };
+          recognition.lang = langMap[langSelect.value] || 'en-US';
+        });
+      }
+
+      micBtn.addEventListener('click', () => {
+        if (micBtn.classList.contains('listening')) {
+          recognition.stop();
+        } else {
+          micBtn.classList.add('listening');
+          micBtn.textContent = '🛑';
+          recognition.start();
+        }
+      });
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[event.results.length - 1][0].transcript;
+        const currentVal = textarea.value;
+        textarea.value = currentVal + (currentVal ? ' ' : '') + transcript;
+        textarea.dispatchEvent(new Event('input'));
+      };
+
+      recognition.onend = () => {
+        micBtn.classList.remove('listening');
+        micBtn.textContent = '🎙️';
+      };
+
+      recognition.onerror = (event) => {
+        console.error("Speech recognition error:", event.error);
+        micBtn.classList.remove('listening');
+        micBtn.textContent = '🎙️';
+      };
+    }
+  }
+
+  const customQuestionsWrap = document.getElementById('custom-questions-wrap');
+  const customQuestionsInput = document.getElementById('custom_questions');
+
+  function updateOverview() {
+    const isCustom = numQuestions.value === 'custom';
+    const n = isCustom ? customQuestionsInput.value : numQuestions.value;
+    ovQuestions.textContent = n;
+    ovTime.textContent = n + " min";
+    const d = difficulty.value;
+    ovDifficulty.textContent = d;
+    ovDifficulty.className = "diff-" + d.toLowerCase();
+  }
+
+  numQuestions.addEventListener('change', () => {
+    if (numQuestions.value === 'custom') {
+      customQuestionsWrap.style.display = 'block';
+      customQuestionsInput.focus();
+    } else {
+      customQuestionsWrap.style.display = 'none';
+    }
+    updateOverview();
+  });
+  customQuestionsInput.addEventListener('input', updateOverview);
+  difficulty.addEventListener('change', updateOverview);
+  updateOverview();
+
+  fileInput.addEventListener('change', () => {
+    fileName.textContent = fileInput.files.length ? fileInput.files[0].name : "No file chosen";
+    ovSource.textContent = fileInput.files.length ? "Uploaded File" : "Text";
+  });
+
+  document.getElementById('quiz-form').addEventListener('submit', function () {
+    document.getElementById('generate-btn').disabled = true;
+    document.getElementById('loading').classList.remove('hidden');
+  });
+</script>
+{% endblock %}

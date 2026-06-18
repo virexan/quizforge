@@ -1,0 +1,138 @@
+{% extends "dashboard_base.html" %}
+{% set active_page = "my_quizzes" %}
+{% block title %}QuizForge — Results{% endblock %}
+
+{% block content %}
+<div class="quiz-shell">
+  <div class="quiz-topbar">
+    <a href="{{ url_for('welcome') }}" class="exit-btn">← Back to Dashboard</a>
+    <h2 class="quiz-title">Quiz Results</h2>
+  </div>
+
+  <div class="card score-card">
+    {% if summary %}
+    <div class="card ai-summary-card" style="margin-bottom: 20px; text-align: left;">
+      <p class="ai-summary-label" style="font-weight: 600; color: var(--accent); margin-bottom: 5px;">✨ AI Summary</p>
+      <p class="ai-summary-text" style="line-height: 1.5;">{{ summary }}</p>
+    </div>
+    {% endif %}
+    
+    <div class="score-circle" style="--pct: {{ (score / total * 100) | round }}; margin: 20px auto; display: flex; align-items: center; justify-content: center; width: 120px; height: 120px; border-radius: 50%; border: 8px solid var(--accent); font-size: 24px; font-weight: 800;">
+      <span class="score-text">{{ score }}/{{ total }}</span>
+    </div>
+    
+    <p class="score-message" style="font-size: 1.2rem; font-weight: 600; margin-top: 10px;">
+      {% if score == total %}Perfect score! 🎉
+      {% elif score >= total // 2 %}Nice work! 👍
+      {% else %}Keep practicing! 💪
+      {% endif %}
+    </p>
+    {% if time_spent is not none %}
+    <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 6px; margin-bottom: 0;">
+      ⏱ Total Quiz Duration: <strong>{{ time_spent }} seconds</strong>
+    </p>
+    {% endif %}
+  </div>
+
+  {% for r in results %}
+  <div class="card question-card" style="margin-top: 20px; text-align: left;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+      <h3 style="font-size: 1.1rem; font-weight: 600; margin: 0; max-width: 80%;">{{ loop.index }}. {{ r.question }}</h3>
+      {% if question_times and question_times|length > loop.index0 %}
+      <span style="font-size: 0.8rem; color: var(--accent); background: rgba(139, 92, 246, 0.12); padding: 4px 10px; border-radius: 6px; font-weight: 700; white-space: nowrap;">⏱ {{ question_times[loop.index0] }}s</span>
+      {% endif %}
+    </div>
+    
+    <div class="options results-options" style="display: flex; flex-direction: column; gap: 10px;">
+      {% for key, value in r.options.items() %}
+      <div class="option result-option {% if key == r.correct %}correct-option{% elif key == r.user_answer and not r.is_correct %}incorrect-option{% endif %}" 
+           style="padding: 12px 15px; border-radius: 8px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-color); background: var(--card-bg-alt);">
+        <span class="option-letter" style="font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--bg-color);">{{ key }}</span>
+        <span class="option-text" style="flex-grow: 1;">{{ value }}</span>
+        {% if key == r.correct %}<span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">✓ Correct</span>{% endif %}
+        {% if key == r.user_answer and not r.is_correct %}<span class="badge" style="background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">✗ Your Answer</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if r.explanation %}
+    <p class="explanation" style="margin-top: 15px; padding-top: 10px; border-top: 1px dashed var(--border-color); color: var(--text-muted); font-size: 0.95rem; line-height: 1.4; margin-bottom: 10px;">💡 {{ r.explanation }}</p>
+    {% endif %}
+    
+    <div class="analogy-section" style="margin-top: 12px; padding-top: 10px; border-top: {% if not r.explanation %}1px dashed var(--border-color){% else %}none{% endif %};">
+      <button type="button" class="btn-analogy" data-question="{{ r.question }}" data-correct="{{ r.options[r.correct] }}" 
+              style="background: rgba(139, 92, 246, 0.08); border: 1px solid var(--accent); color: var(--accent); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+        ✨ Ask AI Tutor: Explain with Analogy / Mnemonic
+      </button>
+      <div class="analogy-container hidden" style="margin-top: 12px; padding: 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.02); border-left: 4px solid var(--accent); font-size: 0.95rem; line-height: 1.5; color: var(--text-muted);">
+        <div class="analogy-spinner" style="display: flex; align-items: center; gap: 10px;">
+          <div class="spinner-small" style="width: 14px; height: 14px; border: 2.2px solid var(--accent); border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+          <span style="font-weight: 500;">Tutor is drafting a creative analogy & mnemonic...</span>
+        </div>
+        <div class="analogy-text" style="margin: 0;"></div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="results-actions" style="margin-top: 30px; display: flex; gap: 15px; justify-content: center;">
+    <a href="{{ url_for('download_quiz') }}" class="action-link" style="padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border-color); text-decoration: none; color: var(--text-color); transition: all 0.2s;">📄 Download PDF</a>
+    <a href="{{ url_for('index') }}" class="new-quiz-btn" style="padding: 10px 20px; text-decoration: none; border-radius: 8px; transition: all 0.2s;">Try Again</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if score == total %}
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+  window.addEventListener('load', function () {
+    confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+    confetti({ particleCount: 80, spread: 120, angle: 60, origin: { y: 0.4 } });
+    confetti({ particleCount: 80, spread: 120, angle: 120, origin: { y: 0.4 } });
+  });
+</script>
+{% endif %}
+<script>
+  document.querySelectorAll('.btn-analogy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const question = btn.dataset.question;
+      const correct = btn.dataset.correct;
+      const section = btn.closest('.analogy-section');
+      const container = section.querySelector('.analogy-container');
+      const spinner = section.querySelector('.analogy-spinner');
+      const textEl = section.querySelector('.analogy-text');
+      
+      // Disable button
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+      
+      // Show container & spinner
+      container.classList.remove('hidden');
+      spinner.style.display = 'flex';
+      textEl.innerHTML = '';
+      
+      try {
+        const res = await fetch("{{ url_for('get_analogy') }}", {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question, correct_answer: correct })
+        });
+        const data = await res.json();
+        
+        if (data.analogy) {
+          spinner.style.display = 'none';
+          textEl.innerHTML = data.analogy;
+        } else {
+          throw new Error(data.error || 'Failed to fetch');
+        }
+      } catch (err) {
+        spinner.style.display = 'none';
+        textEl.innerHTML = '<span class="text-red">⚠️ AI Tutor is currently busy. Please wait a minute and try again.</span>';
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
+    });
+  });
+</script>
+{% endblock %}

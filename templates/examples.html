@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizForge — Example Topics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='welcome.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='examples.css') }}">
+</head>
+<body>
+    <div class="starfield"></div>
+    <div class="bg-glow glow1"></div>
+    <div class="bg-glow glow2"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="{{ url_for('welcome') }}" class="logo" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+             <img src="{{ url_for('static', filename='assets/logo.png') }}" class="logo-img">
+             <h2>Quiz<span>Forge</span></h2>
+        </a>
+    </nav>
+
+    <div class="examples-container">
+        <h2 class="section-title">Example Topics</h2>
+        
+        <div class="examples-grid">
+            
+            <!-- Example 1 -->
+            <div class="example-card">
+                <div>
+                    <div class="example-header">
+                        <span class="example-icon">🌿</span>
+                        <h4 class="example-title">Photosynthesis (Biology)</h4>
+                    </div>
+                    <div class="example-body" id="text-photo">Photosynthesis is a process used by plants and other organisms to convert light energy into chemical energy that, through cellular respiration, can later be released to fuel the organism's activities. This chemical energy is stored in carbohydrate molecules, such as sugars, which are synthesized from carbon dioxide and water. In most cases, oxygen is also released as a waste product. Most plants, algae, and cyanobacteria perform photosynthesis; such organisms are called photoautotrophs. Photosynthesis is largely responsible for producing and maintaining the oxygen content of the Earth's atmosphere, and supplies most of the energy necessary for life on Earth.</div>
+                </div>
+                <div class="example-actions">
+                    <button class="copy-btn" onclick="copyText('text-photo')">📋 Copy Text</button>
+                    <a href="{{ url_for('index', topic='Photosynthesis Biology') }}" class="try-btn">✨ Try in QuizForge</a>
+                </div>
+            </div>
+
+            <!-- Example 2 -->
+            <div class="example-card">
+                <div>
+                    <div class="example-header">
+                        <span class="example-icon">🐍</span>
+                        <h4 class="example-title">Python Loops (Computer Science)</h4>
+                    </div>
+                    <div class="example-body" id="text-loops">In Python, loops are used to repeat a block of code multiple times. The two primary types of loops are 'for' loops and 'while' loops.
+A 'for' loop is used for iterating over a sequence (such as a list, tuple, dictionary, set, or string). It executes the code block once for each item in the sequence.
+A 'while' loop executes a block of code as long as a specified condition remains True. It is crucial to include a mechanism within the loop (like incrementing a counter) that eventually makes the condition False, preventing an infinite loop that causes programs to crash.
+Python also supports loop control statements: 'break' terminates the loop prematurely, 'continue' skips the current iteration and jumps to the next, and 'pass' acts as a placeholder doing nothing.</div>
+                </div>
+                <div class="example-actions">
+                    <button class="copy-btn" onclick="copyText('text-loops')">📋 Copy Text</button>
+                    <a href="{{ url_for('index', topic='Python Loops Computer Science') }}" class="try-btn">✨ Try in QuizForge</a>
+                </div>
+            </div>
+
+            <!-- Example 3 -->
+            <div class="example-card">
+                <div>
+                    <div class="example-header">
+                        <span class="example-icon">📜</span>
+                        <h4 class="example-title">World War II (History)</h4>
+                    </div>
+                    <div class="example-body" id="text-ww2">World War II was a global war that lasted from 1939 to 1945. It involved the vast majority of the world's countries—including all of the great powers—forming two opposing military alliances: the Allies and the Axis powers. In a state of total war, directly involving more than 100 million personnel from more than 30 countries, the major participants threw their entire economic, industrial, and scientific capabilities behind the war effort, blurring the distinction between civilian and military resources. World War II was the deadliest conflict in human history, marked by 70 to 85 million fatalities, most of whom were civilians. It included massacres, the genocide of the Holocaust, strategic bombing, premeditated death from starvation and disease, and the only use of nuclear weapons in war.</div>
+                </div>
+                <div class="example-actions">
+                    <button class="copy-btn" onclick="copyText('text-ww2')">📋 Copy Text</button>
+                    <a href="{{ url_for('index', topic='World War II History') }}" class="try-btn">✨ Try in QuizForge</a>
+                </div>
+            </div>
+
+            <!-- Example 4 -->
+            <div class="example-card">
+                <div>
+                    <div class="example-header">
+                        <span class="example-icon">❤️</span>
+                        <h4 class="example-title">Human Heart (Medicine)</h4>
+                    </div>
+                    <div class="example-body" id="text-heart">The human heart is a muscular organ about the size of a closed fist that functions as the body's primary pump. It is located in the thoracic cavity, slightly to the left of the midline, between the lungs. The heart consists of four chambers: two upper chambers called atria (right and left) and two lower chambers called ventricles (right and left). The right side of the heart receives oxygen-depleted blood from the body and pumps it to the lungs for oxygenation. The left side receives oxygen-rich blood from the lungs and pumps it out to the rest of the body. Valves within the heart ensure that blood flows in a single, forward direction, preventing backflow. The rhythmic contraction of the heart is regulated by electrical impulses generated by a natural pacemaker, the sinoatrial node.</div>
+                </div>
+                <div class="example-actions">
+                    <button class="copy-btn" onclick="copyText('text-heart')">📋 Copy Text</button>
+                    <a href="{{ url_for('index', topic='Human Heart Cardiology') }}" class="try-btn">✨ Try in QuizForge</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast-msg">Text copied to clipboard!</div>
+
+    <script>
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast-msg');
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
